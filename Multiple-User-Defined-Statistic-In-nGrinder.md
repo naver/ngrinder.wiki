@@ -32,7 +32,7 @@ test1 = Test(1, "Test1")
 request1 = HTTPRequest()
 
 #grinder.statistics.registerDataLogExpression("Delivery time", "userLong0")
-grinder.statistics.registerSummaryExpression("User_defined", "(/ userLong0(+ (count timedTests)))")
+grinder.statistics.registerSummaryExpression("User_defined", "(/ userLong0(+ (count timedTests) untimedTests))")
 
 # Make any method call on request1 increase TPS
 test1.record(request1)
@@ -75,7 +75,7 @@ class Test1 {
     public static void beforeClass() {
         test = new GTest(1, "aa000000");
         // Register a custom statistics
-        grinder.statistics.registerSummaryExpression("User_defined", "(/ userLong0(+ (count timedTests)))")
+        grinder.statistics.registerSummaryExpression("User_defined", "(/ userLong0(+ (count timedTests) untimedTests))")
         request = new HTTPRequest();
         test.record(request);
         grinder.logger.info("before process.");
@@ -127,10 +127,10 @@ class TestRunner {
         test = new GTest(1, "Test1")
         random = new Random()
 
-        grinder.statistics.registerSummaryExpression("User_defined", "(+ userLong0(+ (count timedTests)))")
-        grinder.statistics.registerSummaryExpression("User_defined_Random_Max_1000", "(+ userLong1(+ (count timedTests)))")
-        grinder.statistics.registerSummaryExpression("User_defined_Random_Max_5000", "(+ userLong2(+ (count timedTests)))")
-        grinder.statistics.registerSummaryExpression("User_defined_Random_Max_10000", "(+ userLong3(+ (count timedTests)))")
+        grinder.statistics.registerSummaryExpression("User_defined", "(+ userLong0(+ (count timedTests) untimedTests))")
+        grinder.statistics.registerSummaryExpression("User_defined_Random_Max_1000", "(+ userLong1(+ (count timedTests) untimedTests))")
+        grinder.statistics.registerSummaryExpression("User_defined_Random_Max_5000", "(+ userLong2(+ (count timedTests) untimedTests))")
+        grinder.statistics.registerSummaryExpression("User_defined_Random_Max_10000", "(+ userLong3(+ (count timedTests) untimedTests))")
     }
 
     @BeforeThread 

@@ -32,7 +32,7 @@ class TestRunner {
     @BeforeThread
     public void beforeThread() {
         test.record(this, "test")
-        grinder.statistics.delayReports=true;
+        grinder.statistics.delayReports = true;
         grinder.logger.info("before thread.");
     }
 
@@ -85,7 +85,7 @@ class TestRunner {
     @BeforeThread
     public void beforeThread() {
         test.record(this, "test")
-        grinder.statistics.delayReports=true;
+        grinder.statistics.delayReports = true;
         grinder.logger.info("before thread.");
     }
 
@@ -134,7 +134,7 @@ class TestRunner {
     @BeforeThread
     public void beforeThread() {
         test.record(this, "test")
-        grinder.statistics.delayReports=true;
+        grinder.statistics.delayReports = true;
         grinder.logger.info("before thread.");
     }
 
@@ -181,7 +181,7 @@ class TestRunner {
     @BeforeThread
     public void beforeThread() {
         test.record(this, "test")
-        grinder.statistics.delayReports=true;
+        grinder.statistics.delayReports = true;
         grinder.logger.info("before thread.");
     }
 

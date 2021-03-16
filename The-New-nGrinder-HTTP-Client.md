@@ -24,7 +24,7 @@ class TestRunner {
 
     @BeforeProcess
     public static void beforeProcess() {
-        test = new GTest(1, "www.google.com")
+        test = new GTest(1, "sample")
         request = new HTTPRequest()
         grinder.logger.info("before process.");
     }
@@ -45,7 +45,7 @@ class TestRunner {
 
     @Test
     public void test(){
-        HTTPResponse result = request.GET("https://www.google.com", params)
+        HTTPResponse result = request.GET("{input_your_api_url}", params)
         grinder.logger.info("protocol version: {}", result.version);
         grinder.logger.info("body: {}", result.bodyText);
 
@@ -77,7 +77,7 @@ class TestRunner {
 
     @BeforeProcess
     public static void beforeProcess() {
-        test = new GTest(1, "www.google.com")
+        test = new GTest(1, "sample")
         request = new HTTPRequest()
         grinder.logger.info("before process.");
     }
@@ -92,7 +92,7 @@ class TestRunner {
     @Test
     public void test(){
         // You can pass a parameter with Groovy Map literal
-        HTTPResponse result = request.GET("https://www.google.com", [ "param1": "value1" ], [ "header1": "value1" ])
+        HTTPResponse result = request.GET("{input_your_api_url}", [ "param1": "value1" ], [ "header1": "value1" ])
 
         if (result.statusCode == 301 || result.statusCode == 302) {
             grinder.logger.warn("Warning. The response may not be correct. The response code was {}.", result.statusCode);
@@ -126,7 +126,7 @@ class TestRunner {
 
     @BeforeProcess
     public static void beforeProcess() {
-        test = new GTest(1, "www.google.com")
+        test = new GTest(1, "sample")
         request = new HTTPRequest()
         grinder.logger.info("before process.");
     }
@@ -140,7 +140,7 @@ class TestRunner {
 
     @Test
     public void test(){
-        HTTPResponse result = request.GET("https://www.google.com", params, headers)
+        HTTPResponse result = request.GET("{input_your_api_url}", params, headers)
 
         if (result.statusCode == 301 || result.statusCode == 302) {
             grinder.logger.warn("Warning. The response may not be correct. The response code was {}.", result.statusCode);
@@ -173,7 +173,7 @@ class TestRunner {
 
     @BeforeProcess
     public static void beforeProcess() {
-        test = new GTest(1, "www.google.com")
+        test = new GTest(1, "sample")
         request = new HTTPRequest()
         grinder.logger.info("before process.");
     }
@@ -195,7 +195,7 @@ class TestRunner {
 
     @Test
     public void test(){
-        HTTPResponse result = request.GET("https://www.google.com", params)
+        HTTPResponse result = request.GET("{input_your_api_url}", params)
         grinder.logger.info("protocol version: {}", result.version);
         grinder.logger.info("body: {}", result.bodyText);
 

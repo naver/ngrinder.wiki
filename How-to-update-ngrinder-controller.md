@@ -8,7 +8,7 @@ but, if you are using a version below 3.5.0 and want to update to 3.5.0 above th
 
     1. Access H2 database manually, refer to [how to access H2 database](https://github.com/naver/ngrinder/wiki/How-to-access-H2-database).
     2. Run `ALTER TABLE DATABASECHANGELOGLOCK ALTER COLUMN LOCKED char(5);`
-    3. Run newer version of controller. It will be updated automatically.
+    3. Run a newer version of controller. It will be updated automatically.
 
 
 ```

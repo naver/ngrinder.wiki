@@ -14,7 +14,7 @@ If you using H2 database for ngrinder. you can easily acess H2 using H2-console 
 
 ### 2. H2 CLI
 1. Dowlonad H2.zip from [here](http://www.h2database.com/html/download.html) and unzip
-2. Run `java -cp h2-<VERSION HERE>.jar org.h2.tools.Shell`
+2. Run `java -cp {unziped folder}/bin/h2-<VERSION HERE>.jar org.h2.tools.Shell`
 3. Enter database information
 
 ```

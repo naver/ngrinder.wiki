@@ -6,7 +6,7 @@ If you using H2 database for ngrinder. you can easily acess H2 using H2-console 
 1. Dowlonad H2.zip from [here](http://www.h2database.com/html/download.html) and unzip
 2. Run `{unziped folder}/bin/h2.sh`
 3. Access `http://{Input_your_host_ip}:8082/` in browser
-4. Enter database information.
+4. Enter database information
 
 <img src="https://user-images.githubusercontent.com/14273601/111735132-d7c35a80-88be-11eb-87ba-66015b08e6bc.png" width="500" height="370" />
 

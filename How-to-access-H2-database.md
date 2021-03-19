@@ -1,6 +1,6 @@
 # How to access H2 database
 
-If you using H2 database for ngrinder. you can easily acess H2 using CLI or H2-console.
+If you using H2 database for ngrinder. you can easily acess H2 using H2-console or CLI.
 
 ### 1. H2-Console
 1. Dowlonad H2.zip from [here](http://www.h2database.com/html/download.html) and unzip

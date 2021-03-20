@@ -1,7 +1,7 @@
 # How to update ngrinder controller
 
 Commonly ngrinder controller is automatically updated when you run a newer version of controller.
-But, if you are using a version below 3.5.0 and want to update to 3.5.0 above then, you have to notice some issue.
+But, if you are using a version below 3.5.0 and want to update to 3.5.0 above then, you have to notice some issues.
 
 1. If you are using cubrid, you must migrate database to mysql, refer to [MySQL migration guide](https://github.com/naver/ngrinder/wiki/MySQL-Migration).
 2. If you are using H2 and the controller version you are currently using is below 3.5.0, you will encount below exception when you run a newer version of controller. 

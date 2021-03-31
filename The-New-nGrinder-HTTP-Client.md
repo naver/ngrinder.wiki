@@ -208,3 +208,73 @@ class TestRunner {
 }
 
 ```
+
+### CookieManager with Login Sample
+The new HTTP client provides the CookieManager, so you can handle cookies with it.
+Some APIs may require you to log in first to access them properly. Let's see the login sample script using the CookieManager.
+
+```groovy
+import org.ngrinder.http.cookie.CookieManager;
+import org.ngrinder.http.cookie.Cookie;
+
+import org.ngrinder.http.HTTPRequest
+import org.ngrinder.http.HTTPResponse
+
+/**
+ * A simple example test script using login cookie to access target API 
+ * with new nGrinder HTTP client.
+ */
+@RunWith(GrinderRunner)
+class TestRunner {
+
+    public static GTest test
+    public static HTTPRequest request
+    public static HTTPResponse response
+
+    public static Map<String, String> headers = [:]
+    public static Map<String, Object> params = [:]
+    public static List<Cookie> cookies = []
+
+    @BeforeProcess
+    public static void beforeProcess() {
+        test = new GTest(1, "sample")
+        request = new HTTPRequest()
+    }
+
+    @BeforeThread 
+    public void beforeThread() {
+        test.record(this, "test")
+        grinder.statistics.delayReports = true
+    }
+    
+    @Before
+    public void before() {
+        headers.put("Content-Type", "application/x-www-form-urlencoded")
+
+        params.put("username", "admin")
+        params.put("password", "admin")
+
+        // You can add a cookie explicitly
+        cookies.add(new Cookie("cookie_name1", "cookie_value1"))
+        cookies.add(new Cookie("cookie_name2", "cookie_value2", "please_modify_this.com", "/", Integer.MAX_VALUE))
+        CookieManager.addCookies(cookies)
+    }
+
+    @Test
+    public void test(){
+        response = request.GET("http://please_modify_this.com/api")
+        if (response.statusCode == 301 || response.statusCode == 302) {
+            grinder.logger.info("You may have to log in first.")
+        } else {
+            assertThat(response.getStatusCode(), not(is(200)))
+        }
+
+        // After login request, all the requests performed in current thread contains login cookie
+        request.POST("http://please_modify_this.com/login", params, headers)
+        grinder.logger.info("cookies: {}", CookieManager.getCookies())
+
+        response = request.GET("http://please_modify_this.com/api")
+        assertThat(response.statusCode, is(200));
+    }
+}
+```

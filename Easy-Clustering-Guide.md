@@ -7,7 +7,7 @@ From nGrinder 3.3, nGrinder support "easy" clustering mode which let multiple co
    - bin\h2.bat or bin/h2.sh
 
 ### Run Controllers
-1. Run controllers pointing different web(-p)/cluster(-clp)/controller(-cp) port and region name(-r). If they're over-wrapped,  the controllers fail to run due to the port conflict.  
+1. Run controllers pointing different web(-p)/cluster(-clp)/controller(-cp) port/subregion names(-sr) and region name(-r). If they're over-wrapped,  the controllers fail to run due to the port conflict.  
 ```
 java -jar ngrinder-controller-X.X.war -p 8080 -cm easy -clp 10010 -r region1 -sr sub1,sub2 -cp 9001      
 

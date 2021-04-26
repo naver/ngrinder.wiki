@@ -19,12 +19,12 @@ If you’re using nGrinder 3.2.X version, you need to set up the configuration b
 1. Open ~useraccount/.ngrinder-agent/agent.conf file  
    - In stand alone mode, and set up the following.
        - agent.console.ip=controller ip
-       - agent.console.port= controller port
-       - agent.region={anykeyword}_owned_{yourid}
+       - agent.console.port=controller port
+       - agent.owner=your id
    - In cluster mode, set up as following.
        - agent.console.ip=controller ip
-       - agent.console.port= controller port
-       - agent.region={controller region}_owned_{yourid}
+       - agent.console.port=controller port
+       - agent.owner=your id
 1. Run agents.
 1. Ask admin to approve these agents. These agents are not visible to users until the admin approves them
 

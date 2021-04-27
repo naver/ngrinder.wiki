@@ -278,3 +278,83 @@ class TestRunner {
     }
 }
 ```
+
+### Send a multipart form data
+The new HTTP client supports request with multipart form data. To use resources in performance test script context, have to be located in `${PROJECT_ROOT}/resources/` in normal project, `${PROJECT_ROOT}/src/main/java/resources/` in groovy gradle project.
+
+```groovy
+import org.ngrinder.http.multipart.MultipartEntityBuilder
+
+@RunWith(GrinderRunner)
+class TestRunner {
+
+    public static GTest test
+    public static HTTPRequest request
+
+    @BeforeProcess
+    public static void beforeProcess() {
+        HTTPRequestControl.setConnectionTimeout(300000)
+        test = new GTest(1, "sample")
+        request = new HTTPRequest()
+        grinder.logger.info("before process.")
+    }
+
+    @BeforeThread
+    public void beforeThread() {
+        test.record(this, "test")
+        grinder.statistics.delayReports = true
+        grinder.logger.info("before thread.")
+    }
+
+    @Test
+    public void test(){
+        def multipart = MultipartEntityBuilder.create()
+                .addEntity("message", "Hello, nGrinder!")
+                .addEntity("file", new File("resources/sample.jpg"))  // if you're working on groovy gradle project, path will be just "sample.jpg"
+                .build();
+        HTTPResponse response = request.POST("http://please_modify_this.com/", multipart)
+
+        if (response.statusCode == 301 || response.statusCode == 302) {
+            grinder.logger.warn("Warning. The response may not be correct. The response code was {}.", response.statusCode)
+        } else {
+            assertThat(response.statusCode, is(200))
+        }
+    }
+}
+```
+
+### Convert response body as JSON
+You can get response body as JSON(Map) with user defined converter.
+```groovy
+import groovy.json.JsonSlurper
+
+def toJSON = { new JsonSlurper().parseText(it) }
+
+@RunWith(GrinderRunner)
+class TestRunner {
+
+    public static GTest test
+    public static HTTPRequest request
+
+    @BeforeProcess
+    public static void beforeProcess() {
+        test = new GTest(1, "Test1")
+        request = new HTTPRequest()
+    }
+
+    @BeforeThread
+    public void beforeThread() {
+        test.record(this, "test")
+        grinder.statistics.delayReports = true
+    }
+
+    @Test
+    public void test(){
+        HTTPResponse response = request.GET("http://please_modify_this.com")
+
+        assertThat(response.getBodyText(), is("{\"hello\":\"world!\"}"))
+        assertThat(response.getBody(toJSON), is(["hello":"world!"]))
+        assertThat(response.getBody(toJSON).hello, is("world!"))
+    }
+}
+```

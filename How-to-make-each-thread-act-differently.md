@@ -15,5 +15,5 @@ public doTest() {
 ```
 
 In the beforeThread method, the curNumber is calculated with current test execution environment information. curNumber is unique within the test execution context. You can make branches in the doTest method to perform differently depending on the thread.
-- [How to run the multiple tests with different weight]
-- [How to run the multiple tests with different weight - Groovy Way]
+- [How to run the multiple tests with different weight](https://github.com/naver/ngrinder/wiki/How-to-run-the-multiple-tests-with-different-weight)
+- [How to run the multiple tests with different weight - Groovy Way](https://github.com/naver/ngrinder/wiki/How-to-run-the-multiple-tests-with-different-weight---Groovy-way)

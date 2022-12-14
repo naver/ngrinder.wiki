@@ -182,14 +182,16 @@ class TestRunner {
     public void beforeThread() {
         test.record(this, "test")
         grinder.statistics.delayReports = true;
+
+        request.setReadBytes(1024)  // Set how many bytes will you read from response body
+        request.setVersionPolicy(HttpVersionPolicy.FORCE_HTTP_1)
+
         grinder.logger.info("before thread.");
     }
 
     @Before
     public void before() {
         request.setHeaders(headers)
-        request.setReadBytes(1024)  // Set how many bytes will you read from response body
-        request.setVersionPolicy(HttpVersionPolicy.FORCE_HTTP_1)
         grinder.logger.info("before. init headers and cookies");
     }
 

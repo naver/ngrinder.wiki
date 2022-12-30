@@ -26,15 +26,15 @@ If you prefer to run in docker. Please see https://hub.docker.com/r/ngrinder/con
    For example, in windows it should be set as C:\Program Files\Java\Your java Version\bin;BlarBlar...
 2. Run nGrinder controller with the following command.  
    ```
-   java -jar ngrinder-controller-X.X.war
+   java -Djava.io.tmpdir=${NGRINDER_HOME}/lib -jar ngrinder-controller-X.X.war
    ```
 3. Then you will see the following error message. nGrinder requires very big PermGen memory because it includes very many libraries such as  SVNKit, maven, Jetty webserver, groovy, and python. Re-run the ngrinder with the PermGen settings.  nGrinder needs quite big perm-gen memory. Please run nGrinder with the following command.
    ```
-   java -XX:MaxPermSize=200m -jar  ngrinder-controller-3.4.war
+   java -Djava.io.tmpdir=${NGRINDER_HOME}/lib -XX:MaxPermSize=200m -jar  ngrinder-controller-3.4.war
    ```
 4. By default, nGrinder uses 8080 for web server port. If you want to use the other port, please assign --port port_number as a parameter.
    ```
-   java -XX:MaxPermSize=200m -jar  ngrinder-controller-3.4.war --port 80
+   java -Djava.io.tmpdir=${NGRINDER_HOME}/lib -XX:MaxPermSize=200m -jar  ngrinder-controller-3.4.war --port 80
    ```
 5. While executing the war file, the war will be extracted into ~/.ngrinder/webapp folder and creates several default data files like DBs into .ngrinder folder.
 6. If you can see the following logs in the screen, The ngridner controller is now ready to run.

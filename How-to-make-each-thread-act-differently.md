@@ -1,16 +1,17 @@
 nGrinder distributes the script into multiple agent machines and each agent invokes multiple processes  containing designated multiple threads per process. It follows basic The Grinder execution logic. Sometimes, some user asked me how to make each thread does diffent job. Usually, it’s to simulate the real world senario which a lot of users are involved or to eliminate the cache effect.
 
 The most easiest way to achieve this is to use grinder.threadNumber property to get the current thread number. grinder.threadNumber returns the thread number starting from 0 within a single process. A script can make branches to act differently depending on this value. However if more than 100 threads are necessary, it’s better to combine the agent number, the process number and the thread number to generate the unique thread id. Following code shows how to do this.
-```goorvy
-def curNumber;
+```groovy
+def threadId;
+
 @BeforeThread
 public void beforeThread() {
-  def threadId = GrinderUtils.threadUniqId; 
+  threadId = GrinderUtils.threadUniqId; 
 }
 
 @Test
 public doTest() {
-   // Make branches with curNumber.
+   // Make branches with threadId.
 }
 ```
 
